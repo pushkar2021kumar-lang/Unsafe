@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustDrop 💧 - UNSAFE WATER REPORT</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg: #fef2f2; /* Light red background for unsafe */
+            --card: #ffffff;
+            --primary: #ef4444; /* Red for danger */
+            --primary-light: #fef2f2;
+            --primary-border: #fee2e2;
+            --accent: #2563eb;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --danger-bg: #fff7ed;
+            --danger-border: #fdba74;
+            --danger-text: #9a3412;
+            --critical-bg: #fef2f2;
+            --critical-border: #ef4444;
+            --critical-text: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            color: var(--text-main);
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(239, 68, 68, 0.15); /* Tinted shadow for danger */
+            overflow: hidden;
+            border: 1px solid rgba(239, 68, 68, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .report-title {
+            padding: 32px 32px 16px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .report-title::after {
+            content: "BATCH #B002";
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .info-section {
+            padding: 0 32px 24px;
+        }
+        
+        .info-section:first-of-type {
+            padding-bottom: 16px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+        }
+
+        .info-value {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* Supplier Heading Specific Styling */
+        .info-section:first-of-type .info-row:nth-child(2) {
+            display: block;
+            margin-bottom: 4px;
+        }
+        .info-section:first-of-type .info-row:nth-child(2) .info-label { display: none; }
+        .info-section:first-of-type .info-row:nth-child(2) .info-value {
+            font-size: 18px;
+            font-weight: 700;
+            text-align: left;
+            display: block;
+        }
+
+        .info-section:first-of-type .info-row:nth-child(3) {
+            display: block;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .info-section:first-of-type .info-row:nth-child(3) .info-label { display: none; }
+        .info-section:first-of-type .info-row:nth-child(3) .info-value {
+            font-weight: 400;
+            text-align: left;
+            color: var(--text-muted);
+        }
+        
+        .info-section:first-of-type .info-row:first-child {
+            display: none;
+        }
+
+        .status-box {
+            background-color: var(--primary-light);
+            border: 2px solid var(--primary); /* Stronger border for unsafe */
+            border-radius: 32px;
+            padding: 32px;
+            text-align: center;
+            margin: 0 20px 24px;
+        }
+
+        .status-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            opacity: 0.8;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .status-value {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 28px; /* Slightly smaller for longer text */
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 0 32px 24px;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: #f8fafc;
+            padding: 16px 8px;
+            border-radius: 20px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-main);
+        }
+
+        .stat-value.critical {
+            color: var(--danger-text);
+            background: #fff7ed;
+            border-radius: 6px;
+            padding: 2px 4px;
+        }
+
+        .details-footer {
+            background: #fdfdfd;
+            border-top: 1px solid #f1f5f9;
+            padding: 24px 32px 32px;
+        }
+
+        .verification {
+            display: flex;
+            flex-direction: column; /* Stacked for unsafe reasons */
+            gap: 8px;
+            margin-top: 16px;
+            order: 2;
+        }
+
+        .verification-item {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .check-icon {
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .trust-score {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .trust-score > span {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .score-bar-bg {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            width: 100% !important;
+            overflow: hidden;
+            order: 3;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            background: var(--primary); /* Will be red */
+            width: 40%;
+        }
+
+        .warning-list {
+            margin-top: 16px;
+            background: #fff1f2;
+            border: 1px dashed #fda4af;
+            padding: 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #9f1239;
+            text-align: left;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .warning-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            .card {
+                border-radius: 32px;
+            }
+            .status-value {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>TrustDrop 💧</h1>
+            <p>Verified Drinking Water System</p>
+        </div>
+
+        <div class="card">
+            <div class="report-title">Water Quality Report</div>
+
+            <div class="info-section">
+                <div class="info-row">
+                    <span class="info-label">Batch ID</span>
+                    <span class="info-value">B002</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Supplier</span>
+                    <span class="info-value">Sharma Water Services</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Location</span>
+                    <span class="info-value">Sector 15, Gurgaon</span>
+                </div>
+            </div>
+
+            <div class="status-box">
+                <span class="status-label">Current Quality Status</span>
+                <div class="status-value">NOT SAFE TO DRINK ❌</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">TDS</span>
+                    <span class="stat-value critical">180 ppm</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">pH</span>
+                    <span class="stat-value">5.8</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Temp</span>
+                    <span class="stat-value">32°C</span>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-row">
+                    <span class="info-label">Purification</span>
+                    <span class="info-value">Not Verified</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Time</span>
+                    <span class="info-value">Not Available</span>
+                </div>
+            </div>
+
+            <div class="details-footer">
+                <div class="trust-score">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Trust Score</span>
+                        <span style="font-weight: 800; color: var(--primary);">40%</span>
+                    </div>
+                    <div class="score-bar-bg">
+                        <div class="score-bar-fill"></div>
+                    </div>
+                </div>
+
+                <div class="verification">
+                    <div class="verification-item">
+                        <span class="check-icon">❌</span> Last Audit: Failed
+                    </div>
+                    <div class="verification-item">
+                        <span class="check-icon">⚠</span> Seal Status: Possibly Tampered
+                    </div>
+                </div>
+
+                <div class="warning-list">
+                    <div class="warning-item">⚠ Do NOT consume this water</div>
+                    <div class="warning-item">⚠ Return immediately</div>
+                    <div class="warning-item">⚠ Report supplier</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
